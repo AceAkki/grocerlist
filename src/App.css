@@ -35,6 +35,12 @@ input[type=text], input[type=button] {
   width: 25%;
 }
 
+#Reset, #removeAll {
+  background-color: transparent;
+  color: var(--primary-text);
+}
+
+
 .itemList {
   display: flex;
   flex-direction: column;
@@ -42,13 +48,18 @@ input[type=text], input[type=button] {
   padding: 0.2rem;
 }
 
-.itemList li {
+.item {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
+  background-color: var(--secondary);
+  border: 1px solid var(--primary-text);
+  border-radius: 0.5rem;
+  padding: 0.5rem;
 }
 
 .item div {
   display: flex;
   align-items: flex-start;
+  gap:0.5rem;
 }

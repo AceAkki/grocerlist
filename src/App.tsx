@@ -50,9 +50,6 @@ function App() {
           
         <section>
             <ul className='itemList'>
-              <li>
-                List Item
-              </li>
               {
                 groceryItems?.map((item)=> {
                   return (
