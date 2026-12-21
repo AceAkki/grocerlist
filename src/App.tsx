@@ -23,6 +23,11 @@ function App() {
       return prev ? prev.filter(it => it.id !== itemID) : prev;
     })
   }
+  const resetList = ()=> {
+    setGroceryItems(prev => {
+      return prev ? prev.map((it:Item)=> {return {...it, checked:true}}) : prev;
+    })
+  }
 
   return (
     <>
@@ -43,7 +48,7 @@ function App() {
             }}/>
           </div>
           <div className='input-grp'>
-            <input type="button" value="Reset" id='Reset'/>
+            <input type="button" value="Reset" id='Reset' onClick={resetList}/>
             <input type="button" value="Remove All" id='removeAll'/>
           </div>
         </section>
