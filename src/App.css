@@ -1,0 +1,54 @@
+header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.container {
+  padding: 2rem;
+}
+
+.input-sec {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.input-grp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+input[type=text], input[type=button] {
+  padding: 0.5rem 1rem;
+  font-family: "Bricolage Grotesque", "Segoe UI", system-ui, Arial, sans-serif;
+  border: 1px solid var(--text);
+  border-radius: 5px;
+  width: 100%;
+}
+
+#Add {
+  background-color: var(--primary);
+  color: var(--secondary-text);
+  width: 25%;
+}
+
+.itemList {
+  display: flex;
+  flex-direction: column;
+  gap:0.5rem;
+  padding: 0.2rem;
+}
+
+.itemList li {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.item div {
+  display: flex;
+  align-items: flex-start;
+}
