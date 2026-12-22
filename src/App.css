@@ -6,6 +6,7 @@ header {
 
 .container {
   padding: 2rem;
+  max-width: 25rem;
 }
 
 .input-sec {
@@ -26,13 +27,11 @@ input[type=text], input[type=button] {
   font-family: "Bricolage Grotesque", "Segoe UI", system-ui, Arial, sans-serif;
   border: 1px solid var(--text);
   border-radius: 5px;
-  width: 100%;
 }
 
 #Add {
   background-color: var(--primary);
   color: var(--secondary-text);
-  width: 25%;
 }
 
 #Reset, #removeAll {
@@ -56,6 +55,13 @@ input[type=text], input[type=button] {
   border: 1px solid var(--primary-text);
   border-radius: 0.5rem;
   padding: 0.5rem;
+}
+
+.item.disabled {
+  background-color: var(--secondary-text);
+}
+.item.disabled p {
+  text-decoration: line-through;
 }
 
 .item div {

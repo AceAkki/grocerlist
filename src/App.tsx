@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useState} from 'react'
+import { ToastContainer, toast } from 'react-toastify';
 import './App.css'
 
 type Item = {
@@ -11,10 +12,16 @@ function App() {
   let [groceryItem, setGroceryItem] = useState<string>("");
   let [groceryItems, setGroceryItems] = useState<Item [] | null>(null);
 
+  const addItem = () => {
+    if(groceryItem === "" || groceryItem === null ) {toast.error("Add Grocery Item!"); return;};
+     setGroceryItems(prev => { return (Array.isArray(prev)) ? [...prev, {id:crypto.randomUUID(), text:groceryItem, checked:false}] : [{id:crypto.randomUUID(), text:groceryItem, checked:false}]});
+     setGroceryItem("");
+  }
+
   const checkItem = (itemID:string)=> {
     setGroceryItems(prev => {
       if (!Array.isArray(prev)) return prev;
-      let mapList = prev.map((it:Item)=> (it.id === itemID) ? {...it, checked:true} : it );
+      let mapList = prev.map((it:Item)=> (it.id === itemID) ? {...it, checked:it.checked ? false : true} : it );
       return mapList;
     })
   }
@@ -25,7 +32,7 @@ function App() {
   }
   const resetList = ()=> {
     setGroceryItems(prev => {
-      return prev ? prev.map((it:Item)=> {return {...it, checked:true}}) : prev;
+      return prev ? prev.map((it:Item)=> {return {...it, checked:false}}) : prev;
     })
   }
 
@@ -39,13 +46,14 @@ function App() {
       <main className='container'>
         <section className='input-sec'>
           <div className='input-grp'>
-            <input type="text" placeholder='grocery items' value={groceryItem} onChange={(e) => {
-              setGroceryItem(e.target.value);
-            }}/>
-            <input type="button" value="Add" id='Add' onClick={() => {
-              setGroceryItems(prev => { return (Array.isArray(prev)) ? [...prev, {id:crypto.randomUUID(), text:groceryItem, checked:false}] : [{id:crypto.randomUUID(), text:groceryItem, checked:false}]});
-              setGroceryItem("");
-            }}/>
+            <div>
+              <input type="text" placeholder='grocery items' value={groceryItem} onChange={(e) => {
+                setGroceryItem(e.target.value);
+              }}/>
+            </div>
+            <div>
+              <input type="button" value="Add" id='Add' onClick={addItem}/>
+            </div>
           </div>
           <div className='input-grp'>
             <input type="button" value="Reset" id='Reset' onClick={resetList}/>
@@ -58,7 +66,7 @@ function App() {
               {
                 groceryItems?.map((item)=> {
                   return (
-                  <li className='item'>
+                  <li className={`item ${item.checked ? "disabled" : ""}`}>
                     <div>
                       <input type="checkbox" name={item.text} checked={item.checked} onClick={()=> checkItem(item.id)}
                       />
@@ -74,6 +82,7 @@ function App() {
             </ul>
         </section>
       </main>
+      <ToastContainer />
     </>
   )
 }
