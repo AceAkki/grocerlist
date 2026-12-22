@@ -18,12 +18,15 @@
 body {
   min-height: 100vh;
   margin: 0;
-  padding: 4rem 1rem;
+  padding: 2rem 1rem;
   color: var(--ink);
   background:
     radial-gradient(ellipse at 50% 0%, rgba(216, 243, 106, 0.2), transparent 34rem),
     var(--canvas);
-  font-family: "DM Sans", sans-serif;position: relative; isolation: isolate; overflow-x: hidden;
+  font-family: "DM Sans", sans-serif;
+  position: relative;
+  isolation: isolate;
+  overflow-x: hidden;
 }
 
 body::before {
@@ -72,6 +75,7 @@ header h1 {
 
 .container {
   width: min(100%, 36rem);
+  height: min(100vh, 36rem);
   margin: 0 auto;
   padding: 1.5rem;
   overflow: hidden;
@@ -87,6 +91,8 @@ header h1 {
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
+  width: 100%;
+
 }
 
 .input-grp {
@@ -98,6 +104,19 @@ header h1 {
   border-radius: 1rem;
 }
 
+.input-grp > div:first-child {
+  flex: 1;
+  min-width: 0;
+}
+
+.input-grp > div:first-child input[type="text"] {
+  width: 100%;
+}
+
+.input-grp > div:last-child {
+  flex: 0 0 auto;
+}
+
 input[type="text"] {
   flex: 1;
   min-width: 0;
@@ -107,7 +126,8 @@ input[type="text"] {
   border: 0;
   outline: 0;
   font: inherit;
-  font-size: 1rem; /* Prevents iOS input zoom */
+  font-size: 1rem;
+  /* Prevents iOS input zoom */
 }
 
 input[type="text"]::placeholder {
@@ -137,6 +157,8 @@ input[type="button"],
   color: var(--ink);
   background: var(--lime);
   box-shadow: 0 2px 0 rgba(23, 35, 28, 0.08);
+  margin-left: auto;
+  flex: 0 0 auto;
 }
 
 #Add:hover {
@@ -166,6 +188,15 @@ input[type="button"]:focus-visible {
   outline-offset: 3px;
 }
 
+
+
+input[type="button"].danger:hover {
+  color: #8f1d14;
+  background: #ffe2df;
+  box-shadow: 0 6px 18px rgba(180, 35, 24, 0.22);
+  transform: translateY(-2px) scale(1.03);
+}
+
 .itemList {
   display: flex;
   flex-direction: column;
@@ -173,6 +204,11 @@ input[type="button"]:focus-visible {
   margin: 1.3rem 0 0;
   padding: 0;
   list-style: none;
+  scroll-behavior: auto;
+  height: 25rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 0.35rem;
 }
 
 .item {
@@ -253,6 +289,7 @@ input[type="button"]:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {

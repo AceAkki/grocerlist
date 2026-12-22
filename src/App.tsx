@@ -56,8 +56,9 @@ function App() {
             </div>
           </div>
           <div className='input-grp'>
-            <input type="button" value="Reset" id='Reset' onClick={resetList}/>
-            <input type="button" value="Remove All" id='removeAll'/>
+            <input type="button" className='danger' value="Reset" onClick={resetList}/>
+            <input type="button" className='danger' value="Clear Completed "/>
+            <input type="button" className='danger' value="Remove All" />
           </div>
         </section>
           
