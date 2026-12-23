@@ -24,14 +24,12 @@ function App() {
       timerProgressBar: true,
     });
   }
-
   const addItem = () => {
     if(groceryItem === "" || groceryItem === null ) {swalToast({iconType:'error' ,message:"Add Grocery Item!"}); return;};
      setGroceryItems(prev => { return (Array.isArray(prev)) ? [...prev, {id:crypto.randomUUID(), text:groceryItem, checked:false}] : [{id:crypto.randomUUID(), text:groceryItem, checked:false}]});
      setGroceryItem("");
      swalToast({iconType:"success", message:"Item added!"});
   }
-
   const checkItem = (itemID:string)=> {
     setGroceryItems(prev => {
       if (!Array.isArray(prev)) return prev;
@@ -44,14 +42,31 @@ function App() {
       return prev ? prev.filter(it => it.id !== itemID) : prev;
     })
   }
+  const removeCompleted = ()=> {
+    setGroceryItems(prev => {
+      return prev ? prev.filter((it:Item) => { if (!it.checked) return it }) : prev;
+    })
+  }
+  async function confirmRemoveCompleted() {
+    const result = await Swal.fire({
+      title: "Remove Completed?",
+      text: "This can't be undone.",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonText: "Remove Completed",
+      cancelButtonText: "Cancel",
+      confirmButtonColor: "#b83229",
+    });
 
-
+    if (result.isConfirmed) {
+      removeCompleted();
+    }
+  }
   const resetList = ()=> {
     setGroceryItems(prev => {
       return prev ? prev.map((it:Item)=> {return {...it, checked:false}}) : prev;
     })
   }
-
   async function confirmResetList() {
     const result = await Swal.fire({
       title: "Reset List?",
@@ -67,11 +82,9 @@ function App() {
       resetList();
     }
   }
-  
   const emptyList = ()=> {
     setGroceryItems(null)
   }
-
   async function confirmRemoveAll() {
     const result = await Swal.fire({
       title: "Remove all items?",
@@ -109,7 +122,7 @@ function App() {
           </div>
           <div className='input-grp'>
             <input type="button" className='danger' value="Reset" onClick={confirmResetList}/>
-            <input type="button" className='danger' value="Clear Completed "/>
+            <input type="button" className='danger' value="Clear Completed" onClick={confirmRemoveCompleted}/>
             <input type="button" className='danger' value="Remove All" onClick={confirmRemoveAll}/>
           </div>
         </section>
