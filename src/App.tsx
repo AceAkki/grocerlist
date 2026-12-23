@@ -1,5 +1,4 @@
-import { useEffect, useState} from 'react'
-import { ToastContainer, toast } from 'react-toastify';
+import {useState} from 'react'
 import Swal, { type SweetAlertIcon } from "sweetalert2";
 import './App.css';
 import './sweetAlertCustom.css';
@@ -136,7 +135,6 @@ function App() {
             </ul>
         </section>
       </main>
-      <ToastContainer />
     </>
   )
 }
