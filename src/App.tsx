@@ -64,7 +64,7 @@ function App() {
     });
 
     if (result.isConfirmed) {
-      emptyList();
+      resetList();
     }
   }
   
