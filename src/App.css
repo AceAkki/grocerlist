@@ -75,7 +75,9 @@ header h1 {
 
 .container {
   width: min(100%, 36rem);
-  height: min(100vh, 36rem);
+  height: min(36rem, calc(100dvh - 10rem));
+  display: flex;
+  flex-direction: column;
   margin: 0 auto;
   padding: 1.5rem;
   overflow: hidden;
@@ -194,18 +196,61 @@ input[type="button"].danger:hover {
   background: #ffe2df;
 }
 
+.item button.danger,
+.item input[type="button"].danger {
+  min-height: 2.4rem;
+  padding: 0.45rem 0.75rem;
+  color: #a12b23;
+  background: #fff2f0;
+  border: 1px solid #f3d2ce;
+  border-radius: 0.65rem;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color 160ms ease, background 160ms ease, border-color 160ms ease,
+    transform 160ms ease;
+}
+
+.item button.danger:hover,
+.item input[type="button"].danger:hover {
+  color: #fff;
+  background: #b83229;
+  border-color: #b83229;
+}
+
+.item button.danger:active,
+.item input[type="button"].danger:active {
+  transform: scale(0.96);
+}
+
+.item button.danger:focus-visible,
+.item input[type="button"].danger:focus-visible {
+  outline: 3px solid rgba(184, 50, 41, 0.25);
+  outline-offset: 2px;
+}
+
+.container > section:last-child {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+
 .itemList {
   display: flex;
   flex-direction: column;
   gap: 0.55rem;
   margin: 1.3rem 0 0;
   padding: 0;
+  padding-right: 0.35rem;
+
   list-style: none;
   scroll-behavior: auto;
-  height: 25rem;
-  overflow-y: auto;
   overscroll-behavior: contain;
-  padding-right: 0.35rem;
+
+  height: 100%;
+  max-height: none;
+  overflow-y: auto;
 }
 
 .item {
@@ -222,9 +267,9 @@ input[type="button"].danger:hover {
 }
 
 .item:hover {
-  background: #fbfcfa;
+  background: #f8faf7;
   border-color: #cdd8ce;
-  transform: translateY(-1px);
+  transition: all 360ms ease;
 }
 
 .item div {
@@ -240,14 +285,38 @@ input[type="button"].danger:hover {
   line-height: 1.45;
   overflow-wrap: anywhere;
 }
-
 .item input[type="checkbox"] {
-  width: 1.15rem;
-  height: 1.15rem;
+  appearance: none;
+  width: 1.25rem;
+  height: 1.25rem;
   flex: 0 0 auto;
   margin: 0;
-  accent-color: var(--green);
+  display: grid;
+  place-content: center;
+  border: 2px solid #aab6ad;
+  border-radius: 0.4rem;
+  background: #fff;
   cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.item input[type="checkbox"]:checked {
+  border-color: var(--green);
+  background: var(--green);
+}
+
+.item input[type="checkbox"]:checked::before {
+  content: "";
+  width: 0.35rem;
+  height: 0.65rem;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) translate(-1px, -1px);
+}
+
+.item input[type="checkbox"]:focus-visible {
+  outline: 3px solid rgba(31, 117, 73, 0.25);
+  outline-offset: 2px;
 }
 
 .item.disabled {
@@ -292,4 +361,10 @@ input[type="button"].danger:hover {
   *::after {
     transition-duration: 0.01ms !important;
   }
+  .item input[type="checkbox"],
+  .item button.danger,
+  .item input[type="button"].danger {
+    transition: none;
+  }
+  
 }

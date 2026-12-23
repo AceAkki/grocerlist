@@ -1,6 +1,8 @@
 import { useEffect, useState} from 'react'
 import { ToastContainer, toast } from 'react-toastify';
-import './App.css'
+import Swal, { type SweetAlertIcon } from "sweetalert2";
+import './App.css';
+import './sweetAlertCustom.css';
 
 type Item = {
   id:string,
@@ -12,10 +14,23 @@ function App() {
   let [groceryItem, setGroceryItem] = useState<string>("");
   let [groceryItems, setGroceryItems] = useState<Item [] | null>(null);
 
+  const swalToast = ({iconType, message}:{iconType:SweetAlertIcon, message:string}):void => {
+    Swal.fire({
+      toast: true,
+      position: "top-end",
+      icon: iconType,
+      title: message,
+      showConfirmButton: false,
+      timer: 2200,
+      timerProgressBar: true,
+    });
+  }
+
   const addItem = () => {
-    if(groceryItem === "" || groceryItem === null ) {toast.error("Add Grocery Item!"); return;};
+    if(groceryItem === "" || groceryItem === null ) {swalToast({iconType:'error' ,message:"Add Grocery Item!"}); return;};
      setGroceryItems(prev => { return (Array.isArray(prev)) ? [...prev, {id:crypto.randomUUID(), text:groceryItem, checked:false}] : [{id:crypto.randomUUID(), text:groceryItem, checked:false}]});
      setGroceryItem("");
+     swalToast({iconType:"success", message:"Item added!"});
   }
 
   const checkItem = (itemID:string)=> {
@@ -30,10 +45,48 @@ function App() {
       return prev ? prev.filter(it => it.id !== itemID) : prev;
     })
   }
+
+
   const resetList = ()=> {
     setGroceryItems(prev => {
       return prev ? prev.map((it:Item)=> {return {...it, checked:false}}) : prev;
     })
+  }
+
+  async function confirmResetList() {
+    const result = await Swal.fire({
+      title: "Reset List?",
+      text: "This can't be undone.",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonText: "Reset List",
+      cancelButtonText: "Cancel",
+      confirmButtonColor: "#b83229",
+    });
+
+    if (result.isConfirmed) {
+      emptyList();
+    }
+  }
+  
+  const emptyList = ()=> {
+    setGroceryItems(null)
+  }
+
+  async function confirmRemoveAll() {
+    const result = await Swal.fire({
+      title: "Remove all items?",
+      text: "This can't be undone.",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonText: "Remove all",
+      cancelButtonText: "Cancel",
+      confirmButtonColor: "#b83229",
+    });
+
+    if (result.isConfirmed) {
+      emptyList();
+    }
   }
 
   return (
@@ -56,9 +109,9 @@ function App() {
             </div>
           </div>
           <div className='input-grp'>
-            <input type="button" className='danger' value="Reset" onClick={resetList}/>
+            <input type="button" className='danger' value="Reset" onClick={confirmResetList}/>
             <input type="button" className='danger' value="Clear Completed "/>
-            <input type="button" className='danger' value="Remove All" />
+            <input type="button" className='danger' value="Remove All" onClick={confirmRemoveAll}/>
           </div>
         </section>
           
@@ -74,7 +127,7 @@ function App() {
                       <p> {item.text} </p>
 
                     </div>
-                    <button onClick={()=> deleteItem(item.id)}> X</button>
+                    <button onClick={()=> deleteItem(item.id)} className='danger'> X</button>
                   </li>
                   )
                  

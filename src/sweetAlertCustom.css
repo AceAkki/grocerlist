@@ -1,0 +1,46 @@
+.swal2-popup {
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid rgba(23, 35, 28, 0.07);
+  border-radius: 1.2rem;
+  box-shadow: 0 20px 60px rgba(23, 35, 28, 0.14);
+  font-family: "DM Sans", sans-serif;
+}
+
+.swal2-title {
+  color: var(--ink);
+  font-family: "Manrope", sans-serif;
+  letter-spacing: -0.03em;
+}
+
+.swal2-html-container {
+  color: var(--muted);
+}
+
+.swal2-confirm {
+  color: var(--ink) !important;
+  background: var(--lime) !important;
+  border-radius: 0.75rem !important;
+  font-weight: 700 !important;
+}
+
+.swal2-confirm:hover {
+  background: #c9eb4b !important;
+}
+
+.swal2-cancel {
+  color: var(--ink) !important;
+  background: #eef2ed !important;
+  border-radius: 0.75rem !important;
+  font-weight: 700 !important;
+}
+
+.swal2-toast {
+  border-radius: 0.9rem;
+}
+
+.swal2-toast .swal2-title {
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.95rem;
+  letter-spacing: 0;
+}
