@@ -55,7 +55,7 @@ export function CreateList() {
   return (
     <div>
       <button type="button" onClick={openCreateModal}>
-        + Create New List
+        Make Shareable Link
       </button>
 
       {link && (

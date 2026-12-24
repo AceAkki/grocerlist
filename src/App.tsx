@@ -151,6 +151,9 @@ function App() {
         </section>
 
         <section>
+          <p>
+            Share with others
+          </p>
           <CreateList />
         </section>
         
