@@ -1,5 +1,7 @@
 import {useState} from 'react'
 import Swal, { type SweetAlertIcon } from "sweetalert2";
+
+import { CreateList } from './components/formPopup';
 import './App.css';
 import './sweetAlertCustom.css';
 
@@ -147,6 +149,7 @@ function App() {
               }
             </ul>
         </section>
+        <CreateList />
       </main>
     </>
   )
