@@ -134,7 +134,7 @@ function App() {
               {
                 groceryItems?.map((item)=> {
                   return (
-                  <li className={`item ${item.checked ? "disabled" : ""}`}>
+                  <li className={`item ${item.checked ? "disabled" : ""}`} key={item.id}>
                     <div>
                       <input type="checkbox" name={item.text} checked={item.checked} onClick={()=> checkItem(item.id)}
                       />
