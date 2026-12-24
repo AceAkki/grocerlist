@@ -136,7 +136,7 @@ function App() {
                   return (
                   <li className={`item ${item.checked ? "disabled" : ""}`} key={item.id}>
                     <div>
-                      <input type="checkbox" name={item.text} checked={item.checked} onClick={()=> checkItem(item.id)}
+                      <input type="checkbox" name={item.text}  defaultChecked={false} checked={item.checked} onChange={()=> checkItem(item.id)}
                       />
                       <p> {item.text} </p>
 
@@ -149,7 +149,11 @@ function App() {
               }
             </ul>
         </section>
-        <CreateList />
+
+        <section>
+          <CreateList />
+        </section>
+        
       </main>
     </>
   )
