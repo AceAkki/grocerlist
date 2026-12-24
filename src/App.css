@@ -331,6 +331,45 @@ input[type="button"].danger:hover {
   text-decoration-thickness: 1.5px;
 }
 
+.share-card {
+  margin-top: 2rem;
+  padding: 1.25rem 1.5rem;
+  background-color: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.share-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.share-header h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: #1e293b;
+}
+
+.share-icon {
+  width: 18px;
+  height: 18px;
+  color: #2563eb;
+}
+
+.share-subtext {
+  margin: 0;
+  font-size: 0.875rem;
+  color: #64748b;
+  max-width: 400px;
+}
+
 @media (max-width: 480px) {
   body {
     padding: 2.5rem 0.75rem;
