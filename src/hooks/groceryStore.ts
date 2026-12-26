@@ -77,8 +77,6 @@ export const useGroceryStore = create<GroceryStore>()(
                 }
 
             },
-
-
             checkItem: (itemID) =>
                 set((state) => ({
                     groceryItems: state.groceryItems
