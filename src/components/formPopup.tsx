@@ -1,9 +1,11 @@
 import { useState } from "react";
 import Swal from "sweetalert2";
 import { supabase } from "../utils/supabase";
+import {useGroceryStore} from "../hooks/groceryStore";
 
 export function CreateList() {
   const [link, setLink] = useState("");
+  const groceryItems = useGroceryStore.getState().groceryItems;
 
   async function openCreateModal() {
     const result = await Swal.fire({
@@ -23,7 +25,7 @@ export function CreateList() {
       preConfirm: async (listName) => {
         try {
           const { data, error } = await supabase.functions.invoke("grocery-api", {
-            body: { name: listName.trim() },
+            body: {  "action": "create", name: listName.trim(), items: [groceryItems] },
           });
 
           if (error) {

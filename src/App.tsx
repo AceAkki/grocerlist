@@ -1,75 +1,46 @@
 import { useState } from "react";
-import Swal, { type SweetAlertIcon } from "sweetalert2";
-
+import { useShallow } from "zustand/shallow";
+import Swal from "sweetalert2";
+import { swalToast } from './utils/global';
 import { CreateList } from "./components/formPopup";
+import {useGroceryStore} from "./hooks/groceryStore";
+
 import "./App.css";
 import "./sweetAlertCustom.css";
 
-type Item = {
-  id: string;
-  text: string;
-  checked: boolean;
-};
-
 function App() {
   let [groceryItem, setGroceryItem] = useState<string>("");
-  let [groceryItems, setGroceryItems] = useState<Item[] | null>(null);
-const [isShareOpen, setIsShareOpen] = useState(false);
-  const swalToast = ({
-    iconType,
-    message,
-  }: {
-    iconType: SweetAlertIcon;
-    message: string;
-  }): void => {
-    Swal.fire({
-      toast: true,
-      position: "top-end",
-      icon: iconType,
-      title: message,
-      showConfirmButton: false,
-      timer: 2200,
-      timerProgressBar: true,
-    });
-  };
+  // let [groceryItems, setGroceryItems] = useState<Item[] | null>(null);
+  const [isShareOpen, setIsShareOpen] = useState(false);
+
+  const {groceryItems, addItemState, checkItemState, deleteItemState, removeCompletedState,resetListState, emptyListState} = useGroceryStore(
+    useShallow((state) => ({
+    groceryItems: state.groceryItems,
+    addItemState: state.addItem,
+    checkItemState: state.checkItem,
+    deleteItemState: state.deleteItem,
+    removeCompletedState:state.removeCompleted,
+    resetListState:state.resetList,
+    emptyListState:state.emptyList,
+    }))
+  );
+
   const addItem = () => {
     if (groceryItem === "" || groceryItem === null) {
       swalToast({ iconType: "error", message: "Add Grocery Item!" });
       return;
     }
-    setGroceryItems((prev) => {
-      return Array.isArray(prev)
-        ? [
-            ...prev,
-            { id: crypto.randomUUID(), text: groceryItem, checked: false },
-          ]
-        : [{ id: crypto.randomUUID(), text: groceryItem, checked: false }];
-    });
+    addItemState(groceryItem);
     setGroceryItem("");
     swalToast({ iconType: "success", message: "Item added!" });
   };
   const checkItem = (itemID: string) => {
-    setGroceryItems((prev) => {
-      if (!Array.isArray(prev)) return prev;
-      let mapList = prev.map((it: Item) =>
-        it.id === itemID ? { ...it, checked: it.checked ? false : true } : it,
-      );
-      return mapList;
-    });
+    checkItemState(itemID);
+    swalToast({ iconType: "success", message: "Item Purchased!" });
   };
   const deleteItem = (itemID: string) => {
-    setGroceryItems((prev) => {
-      return prev ? prev.filter((it) => it.id !== itemID) : prev;
-    });
-  };
-  const removeCompleted = () => {
-    setGroceryItems((prev) => {
-      return prev
-        ? prev.filter((it: Item) => {
-            if (!it.checked) return it;
-          })
-        : prev;
-    });
+    deleteItemState(itemID);
+    swalToast({ iconType: "success", message: "Item Deleted!" });
   };
   async function confirmRemoveCompleted() {
     const result = await Swal.fire({
@@ -83,18 +54,10 @@ const [isShareOpen, setIsShareOpen] = useState(false);
     });
 
     if (result.isConfirmed) {
-      removeCompleted();
+      removeCompletedState();
     }
   }
-  const resetList = () => {
-    setGroceryItems((prev) => {
-      return prev
-        ? prev.map((it: Item) => {
-            return { ...it, checked: false };
-          })
-        : prev;
-    });
-  };
+
   async function confirmResetList() {
     const result = await Swal.fire({
       title: "Reset List?",
@@ -107,12 +70,9 @@ const [isShareOpen, setIsShareOpen] = useState(false);
     });
 
     if (result.isConfirmed) {
-      resetList();
+      resetListState();
     }
   }
-  const emptyList = () => {
-    setGroceryItems(null);
-  };
   async function confirmRemoveAll() {
     const result = await Swal.fire({
       title: "Remove all items?",
@@ -125,7 +85,7 @@ const [isShareOpen, setIsShareOpen] = useState(false);
     });
 
     if (result.isConfirmed) {
-      emptyList();
+      emptyListState();
     }
   }
 
@@ -185,7 +145,6 @@ const [isShareOpen, setIsShareOpen] = useState(false);
                     <input
                       type="checkbox"
                       name={item.text}
-                      defaultChecked={false}
                       checked={item.checked}
                       onChange={() => checkItem(item.id)}
                     />
