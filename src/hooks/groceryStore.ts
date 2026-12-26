@@ -6,7 +6,10 @@ import type { Item } from "../types"
 type BaseAPIBody = { listId: string, editKey: string };
 type itemParam = BaseAPIBody & { groceryItem: string };
 interface GroceryStore {
+    listId:string,
+    editKey:string,
     groceryItems: Item[],
+    setAuth:({ listId, editKey }: BaseAPIBody)=> void;
     fetchGroceryItems: ({ listId, editKey }: BaseAPIBody) => void;
     addItem: ({ listId, editKey, groceryItem }: itemParam) => void;
     checkItem: (itemID: string) => void;
@@ -19,7 +22,10 @@ interface GroceryStore {
 export const useGroceryStore = create<GroceryStore>()(
     persist(
         (set) => ({
+            listId:'',
+            editKey:'',
             groceryItems: [],
+            setAuth:({listId, editKey}:BaseAPIBody) => set(() => ({listId:listId, editKey:editKey})),
             fetchGroceryItems: async ({ listId, editKey }) => {
                 const { data, error } = await supabase.functions.invoke("grocery-api", {
                     body: {
@@ -28,9 +34,14 @@ export const useGroceryStore = create<GroceryStore>()(
                         editKey: editKey,
                     },
                 });
-                set((state) => ({ groceryItems: data.items ?? state.groceryItems }));
+                if (error) return console.error(error);
+                set({
+                    groceryItems: data.items.map((i: { id: string; text: string; is_checked: boolean }) =>
+                        ({ id: i.id, text: i.text, checked: i.is_checked }))
+                });
             },
             addItem: async ({ listId, editKey, groceryItem }) => {
+                if (!listId || !editKey) return;
                 const newItem = {
                     id: crypto.randomUUID(),
                     text: groceryItem,

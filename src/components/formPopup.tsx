@@ -9,6 +9,7 @@ export function CreateList() {
   const [link, setLink] = useState(() => localStorage.getItem("shareLink") ?? "");
   const navigate = useNavigate();
   const groceryItems = useGroceryStore((state) => state.groceryItems); // stays up to date
+  const setAuth = useGroceryStore((state) => state.setAuth); // stays up to date
 
   async function openCreateModal() {
     const result = await Swal.fire({
@@ -45,7 +46,6 @@ export function CreateList() {
           Swal.showValidationMessage(`Request failed: ${message}`);
           return false; // keep the modal open
         }
-
         return data;
       },
       allowOutsideClick: () => !Swal.isLoading(),
@@ -56,13 +56,13 @@ export function CreateList() {
       const newLink = `${window.location.origin}/list/${list.id}#${editKey}`;
       localStorage.setItem("shareLink", newLink); // the key is only returned once
       setLink(newLink);
-
+      setAuth({listId:list.id, editKey:editKey});
       Swal.fire({
         title: "List Created!",
         html: `Shareable link:<br/><a href="${newLink}">${newLink}</a>`,
         icon: "success",
       });
-      navigate(newLink);
+      navigate(`/list/${list.id}#${editKey}`);
     }
   }
 

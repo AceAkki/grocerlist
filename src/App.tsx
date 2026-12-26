@@ -32,10 +32,9 @@ function App() {
 
   useEffect(()=> {
     if(listID && cleanHash ) {
-      let items = fetchGroceryItems({listId:listID, editKey:cleanHash});
-      console.log(items);
+      fetchGroceryItems({listId:listID, editKey:cleanHash});
     };
-  }, [groceryItems])
+  }, [listID, cleanHash]);
 
   const addItem = async () => {
     if (groceryItem === "" || groceryItem === null) {
