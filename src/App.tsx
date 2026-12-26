@@ -1,10 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useShallow } from "zustand/shallow";
+import { useParams, useLocation } from 'react-router-dom';
 import Swal from "sweetalert2";
 import { swalToast } from './utils/global';
 import { CreateList } from "./components/formPopup";
 import {useGroceryStore} from "./hooks/groceryStore";
-
 import "./App.css";
 import "./sweetAlertCustom.css";
 
@@ -13,9 +13,14 @@ function App() {
   // let [groceryItems, setGroceryItems] = useState<Item[] | null>(null);
   const [isShareOpen, setIsShareOpen] = useState(false);
 
-  const {groceryItems, addItemState, checkItemState, deleteItemState, removeCompletedState,resetListState, emptyListState} = useGroceryStore(
+  const { listID } = useParams();
+  const { hash } = useLocation();
+  const cleanHash = hash.replace('#', '');
+
+  const {groceryItems, fetchGroceryItems, addItemState, checkItemState, deleteItemState, removeCompletedState,resetListState, emptyListState} = useGroceryStore(
     useShallow((state) => ({
     groceryItems: state.groceryItems,
+    fetchGroceryItems:state.fetchGroceryItems,
     addItemState: state.addItem,
     checkItemState: state.checkItem,
     deleteItemState: state.deleteItem,
@@ -25,12 +30,19 @@ function App() {
     }))
   );
 
-  const addItem = () => {
+  useEffect(()=> {
+    if(listID && cleanHash ) {
+      let items = fetchGroceryItems({listId:listID, editKey:cleanHash});
+      console.log(items);
+    };
+  }, [groceryItems])
+
+  const addItem = async () => {
     if (groceryItem === "" || groceryItem === null) {
       swalToast({ iconType: "error", message: "Add Grocery Item!" });
       return;
     }
-    addItemState(groceryItem);
+    addItemState({listId:listID as string, editKey:cleanHash ,groceryItem:groceryItem});
     setGroceryItem("");
     swalToast({ iconType: "success", message: "Item added!" });
   };
@@ -57,7 +69,6 @@ function App() {
       removeCompletedState();
     }
   }
-
   async function confirmResetList() {
     const result = await Swal.fire({
       title: "Reset List?",

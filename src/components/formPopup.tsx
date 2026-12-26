@@ -1,11 +1,14 @@
 import { useState } from "react";
 import Swal from "sweetalert2";
+import { FunctionsHttpError } from "@supabase/supabase-js";
 import { supabase } from "../utils/supabase";
-import {useGroceryStore} from "../hooks/groceryStore";
+import { useNavigate } from 'react-router-dom';
+import { useGroceryStore } from "../hooks/groceryStore";
 
 export function CreateList() {
-  const [link, setLink] = useState("");
-  const groceryItems = useGroceryStore.getState().groceryItems;
+  const [link, setLink] = useState(() => localStorage.getItem("shareLink") ?? "");
+  const navigate = useNavigate();
+  const groceryItems = useGroceryStore((state) => state.groceryItems); // stays up to date
 
   async function openCreateModal() {
     const result = await Swal.fire({
@@ -18,52 +21,61 @@ export function CreateList() {
       confirmButtonText: "Create list",
       showLoaderOnConfirm: true,
       inputValidator: (value) => {
-        if (!value || !value.trim()) {
-          return "Please enter a list name!";
-        }
+        if (!value.trim()) return "Please enter a list name!";
       },
-      preConfirm: async (listName) => {
-        try {
-          const { data, error } = await supabase.functions.invoke("grocery-api", {
-            body: {  "action": "create", name: listName.trim(), items: [groceryItems] },
-          });
+      preConfirm: async (listName: string) => {
+        const { data, error } = await supabase.functions.invoke("grocery-api", {
+          body: {
+            action: "create",
+            name: listName.trim(),
+            // change the right-hand names to match your store
+            items: groceryItems.map((item) => ({
+              id: item.id,
+              text: item.text,
+              is_checked: item.checked,
+            })),
+          },
+        });
 
-          if (error) {
-            throw new Error(error.message);
+        if (error) {
+          let message = error.message;
+          if (error instanceof FunctionsHttpError) {
+            message = (await error.context.json()).error ?? message;
           }
-
-          return data;
-        } catch (err: any) {
-          Swal.showValidationMessage(`Request failed: ${err.message}`);
+          Swal.showValidationMessage(`Request failed: ${message}`);
+          return false; // keep the modal open
         }
+
+        return data;
       },
       allowOutsideClick: () => !Swal.isLoading(),
     });
 
     if (result.isConfirmed && result.value) {
-      const data = result.value;
-      const generatedLink = `${window.location.origin}/list/${data.list.id}#${data.editKey}`;
-      setLink(generatedLink);
+      const { list, editKey } = result.value;
+      const newLink = `${window.location.origin}/list/${list.id}#${editKey}`;
+      localStorage.setItem("shareLink", newLink); // the key is only returned once
+      setLink(newLink);
 
-      // Optional: Show a success popup with the link
       Swal.fire({
         title: "List Created!",
-        html: `Shareable link:<br/><a href="${generatedLink}">${generatedLink}</a>`,
+        html: `Shareable link:<br/><a href="${newLink}">${newLink}</a>`,
         icon: "success",
       });
+      navigate(newLink);
     }
   }
 
   return (
     <div>
-      <button type="button" onClick={openCreateModal}>
-        Make Shareable Link
-      </button>
-
-      {link && (
+      {link ? (
         <p>
           Your list link: <a href={link}>{link}</a>
         </p>
+      ) : (
+        <button type="button" onClick={openCreateModal}>
+          Make Shareable Link
+        </button>
       )}
     </div>
   );
