@@ -35,6 +35,7 @@ export const useGroceryStore = create<GroceryStore>()(
                     },
                 });
                 if (error) return console.error(error);
+                // currently only live 
                 set({
                     groceryItems: data.items.map((i: { id: string; text: string; is_checked: boolean }) =>
                         ({ id: i.id, text: i.text, checked: i.is_checked }))
