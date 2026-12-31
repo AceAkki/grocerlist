@@ -21,7 +21,11 @@ body {
   padding: 2rem 1rem;
   color: var(--ink);
   background:
-    radial-gradient(ellipse at 50% 0%, rgba(216, 243, 106, 0.2), transparent 34rem),
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(216, 243, 106, 0.2),
+      transparent 34rem
+    ),
     var(--canvas);
   font-family: "DM Sans", sans-serif;
   position: relative;
@@ -36,9 +40,21 @@ body::before {
   inset: -25%;
   pointer-events: none;
   background:
-    radial-gradient(ellipse at 20% 35%, rgba(216, 243, 106, 0.55), transparent 32%),
-    radial-gradient(ellipse at 75% 30%, rgba(147, 211, 170, 0.48), transparent 35%),
-    radial-gradient(ellipse at 60% 80%, rgba(196, 226, 177, 0.5), transparent 38%);
+    radial-gradient(
+      ellipse at 20% 35%,
+      rgba(216, 243, 106, 0.55),
+      transparent 32%
+    ),
+    radial-gradient(
+      ellipse at 75% 30%,
+      rgba(147, 211, 170, 0.48),
+      transparent 35%
+    ),
+    radial-gradient(
+      ellipse at 60% 80%,
+      rgba(196, 226, 177, 0.5),
+      transparent 38%
+    );
   filter: blur(38px);
   animation: backdrop-drift 18s ease-in-out infinite alternate;
 }
@@ -63,6 +79,9 @@ header {
   padding: 0 1.5rem 1.5rem;
   color: var(--ink);
   text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
 }
 
 header h1 {
@@ -94,7 +113,6 @@ header h1 {
   flex-direction: column;
   gap: 1.25rem;
   width: 100%;
-
 }
 
 .input-grp {
@@ -142,7 +160,13 @@ input[type="text"]::placeholder {
   box-shadow: 0 0 0 4px rgba(31, 117, 73, 0.11);
 }
 
-input[type="button"],
+button.icon {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+button,
 #Add {
   min-height: 2.9rem;
   padding: 0.7rem 1.15rem;
@@ -152,7 +176,10 @@ input[type="button"],
   font-size: 0.95rem;
   font-weight: 700;
   cursor: pointer;
-  transition: transform 160ms ease, background 160ms ease, box-shadow 160ms ease;
+  transition:
+    transform 160ms ease,
+    background 160ms ease,
+    box-shadow 160ms ease;
 }
 
 #Add {
@@ -169,35 +196,34 @@ input[type="button"],
   transform: translateY(-1px);
 }
 
-input[type="button"] {
+button {
   color: var(--muted);
   background: transparent;
 }
 
-input[type="button"]:hover {
+button:hover {
   color: var(--ink);
   background: #eef2ed;
 }
 
 #Add:active,
-input[type="button"]:active {
+button:active {
   transform: scale(0.97);
 }
 
 #Add:focus-visible,
-input[type="button"]:focus-visible {
+button:focus-visible {
   outline: 3px solid rgba(31, 117, 73, 0.3);
   outline-offset: 3px;
 }
 
-
-input[type="button"].danger:hover {
+button.danger:hover {
   color: #8f1d14;
   background: #ffe2df;
 }
 
 .item button.danger,
-.item input[type="button"].danger {
+.item button.danger {
   min-height: 2.4rem;
   padding: 0.45rem 0.75rem;
   color: #a12b23;
@@ -208,24 +234,27 @@ input[type="button"].danger:hover {
   font-size: 0.85rem;
   font-weight: 700;
   cursor: pointer;
-  transition: color 160ms ease, background 160ms ease, border-color 160ms ease,
+  transition:
+    color 160ms ease,
+    background 160ms ease,
+    border-color 160ms ease,
     transform 160ms ease;
 }
 
 .item button.danger:hover,
-.item input[type="button"].danger:hover {
+.item button.danger:hover {
   color: #fff;
   background: #b83229;
   border-color: #b83229;
 }
 
 .item button.danger:active,
-.item input[type="button"].danger:active {
+.item button.danger:active {
   transform: scale(0.96);
 }
 
 .item button.danger:focus-visible,
-.item input[type="button"].danger:focus-visible {
+.item button.danger:focus-visible {
   outline: 3px solid rgba(184, 50, 41, 0.25);
   outline-offset: 2px;
 }
@@ -234,7 +263,6 @@ input[type="button"].danger:hover {
   flex: 1 1 0;
   min-height: 0;
 }
-
 
 .itemList {
   display: flex;
@@ -263,7 +291,10 @@ input[type="button"].danger:hover {
   background: #fff;
   border: 1px solid var(--line);
   border-radius: 0.9rem;
-  transition: border-color 160ms ease, background 160ms ease, transform 160ms ease;
+  transition:
+    border-color 160ms ease,
+    background 160ms ease,
+    transform 160ms ease;
 }
 
 .item:hover {
@@ -297,7 +328,10 @@ input[type="button"].danger:hover {
   border-radius: 0.4rem;
   background: #fff;
   cursor: pointer;
-  transition: background 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease;
 }
 
 .item input[type="checkbox"]:checked {
@@ -369,12 +403,8 @@ input[type="button"].danger:hover {
   color: #64748b;
   max-width: 400px;
 }
-/* Floating Center Button - Matched to Forest Green & Lime Theme */
-.floating-share-btn {
-  position: fixed;
-  bottom: 1.75rem;
-  left: 50%;
-  transform: translateX(-50%);
+
+.active-btn {
   display: flex;
   align-items: center;
   gap: 0.55rem;
@@ -390,9 +420,20 @@ input[type="button"].danger:hover {
   box-shadow:
     0 4px 12px rgba(23, 35, 28, 0.15),
     0 12px 28px -4px rgba(31, 117, 73, 0.45);
+}
+
+/* Floating Center Button - Matched to Forest Green & Lime Theme */
+.floating-share-btn {
+  position: fixed;
+  bottom: 1.75rem;
+  left: 50%;
+  transform: translateX(-50%);
   cursor: pointer;
   z-index: 100;
-  transition: transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+  transition:
+    transform 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease;
 }
 
 .floating-share-btn svg {
@@ -460,18 +501,22 @@ input[type="button"].danger:hover {
 }
 
 .close-btn {
-  display: grid;
-  place-items: center;
-  width: 2rem;
-  height: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 1.8rem;
   background: #f6f8f5;
   border: 1px solid var(--line);
   border-radius: 0.65rem;
-  font-size: 0.9rem;
+  font-size: 1rem;
   font-weight: 700;
   color: var(--muted);
   cursor: pointer;
-  transition: background 160ms ease, color 160ms ease;
+  transition:
+    background 160ms ease,
+    color 160ms ease;
 }
 
 .close-btn:hover {
@@ -497,7 +542,6 @@ input[type="button"].danger:hover {
   }
 }
 
-
 @media (max-width: 480px) {
   body {
     padding: 2.5rem 0.75rem;
@@ -522,7 +566,6 @@ input[type="button"].danger:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
-
   *,
   *::before,
   *::after {
@@ -530,8 +573,7 @@ input[type="button"].danger:hover {
   }
   .item input[type="checkbox"],
   .item button.danger,
-  .item input[type="button"].danger {
+  .item button.danger {
     transition: none;
   }
-  
 }

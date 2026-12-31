@@ -73,7 +73,7 @@ export function CreateList() {
           Your list link: <a href={link}>{link}</a>
         </p>
       ) : (
-        <button type="button" onClick={openCreateModal}>
+        <button type="button" className="active-btn" onClick={openCreateModal}>
           Make Shareable Link
         </button>
       )}
