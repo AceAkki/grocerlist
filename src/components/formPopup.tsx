@@ -2,16 +2,18 @@ import { useState } from "react";
 import Swal from "sweetalert2";
 import { FunctionsHttpError } from "@supabase/supabase-js";
 import { supabase } from "../utils/supabase";
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from "react-router-dom";
 import { useGroceryStore } from "../hooks/groceryStore";
 
 export function CreateList() {
-  const [link, setLink] = useState(() => localStorage.getItem("shareLink") ?? "");
+  const [link, setLink] = useState(
+    () => localStorage.getItem("shareLink") ?? "",
+  );
   const navigate = useNavigate();
   const groceryItems = useGroceryStore((state) => state.groceryItems); // stays up to date
   const setAuth = useGroceryStore((state) => state.setAuth); // stays up to date
   const deleteList = useGroceryStore((s) => s.deleteList);
-  const listId = useGroceryStore((s) => s.listId);
+  const [copied, setCopied] = useState(false);
 
   async function openCreateModal() {
     const result = await Swal.fire({
@@ -58,7 +60,7 @@ export function CreateList() {
       const newLink = `${window.location.origin}/list/${list.id}#${editKey}`;
       localStorage.setItem("shareLink", newLink); // the key is only returned once
       setLink(newLink);
-      setAuth({listId:list.id, editKey:editKey});
+      setAuth({ listId: list.id, editKey: editKey });
       Swal.fire({
         title: "List Created!",
         html: `Shareable link:<br/><a href="${newLink}">${newLink}</a>`,
@@ -68,38 +70,49 @@ export function CreateList() {
     }
   }
 
-    async function confirmDeleteList() {
-      const result = await Swal.fire({
-        title: "Delete List?",
-        text: "This can't be undone.",
-        icon: "warning",
-        showCancelButton: true,
-        confirmButtonText: "Delete List",
-        cancelButtonText: "Cancel",
-        confirmButtonColor: "#b83229",
-      });
-  
-      if (result.isConfirmed) {
-        deleteList();
-      }
-    }
+  async function confirmDeleteList() {
+    const result = await Swal.fire({
+      title: "Delete List?",
+      text: "This can't be undone.",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonText: "Delete List",
+      cancelButtonText: "Cancel",
+      confirmButtonColor: "#b83229",
+    });
 
+    if (result.isConfirmed) {
+      deleteList();
+      setLink('');
+      navigate(`/`);
+    }
+  }
+
+  const handleCopy = async (text: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch (err) {
+      console.error("Failed to copy:", err);
+    }
+  };
 
   return (
     <div>
       {link ? (
         <>
-        <p className="modal-desc">
-          Your list link: <br />
-          <a href={link}>{link}</a>
-        </p>
-        <button>
-          Copy Link
-        </button>
-        <button onClick={confirmDeleteList}>
-          Delete Link
-        </button>
-        
+          <p className="modal-desc">
+            Your list link: <a href={link} target="_blank">Visit Link</a>
+          </p>
+          <div className="btn-group">
+            <button onClick={() => handleCopy(link)} className="active-btn">
+              Copy Link
+            </button>
+            <button onClick={confirmDeleteList} className="active-btn">
+              Delete Link
+            </button>
+          </div>
         </>
       ) : (
         <button type="button" className="active-btn" onClick={openCreateModal}>
