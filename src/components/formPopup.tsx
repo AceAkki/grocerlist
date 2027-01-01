@@ -83,6 +83,7 @@ export function CreateList() {
 
     if (result.isConfirmed) {
       deleteList();
+      localStorage.deleteItem("shareLink");
       setLink('');
       navigate(`/`);
     }
