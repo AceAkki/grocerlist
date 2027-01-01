@@ -90,6 +90,7 @@ export function CreateList() {
   }
 
   const handleCopy = async (text: string) => {
+    console.log(copied)
     try {
       await navigator.clipboard.writeText(text);
       setCopied(true);
