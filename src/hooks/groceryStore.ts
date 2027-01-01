@@ -16,6 +16,7 @@ interface GroceryStore extends BaseAPIBody {
   removeCompleted: () => Promise<void>;
   resetList: () => Promise<void>;
   emptyList: () => Promise<void>;
+  deleteList: () => Promise<boolean>;
 }
 
 // Saves a change to the shared list. Does nothing on a local list.
@@ -119,6 +120,35 @@ export const useGroceryStore = create<GroceryStore>()(
         const all = get().groceryItems;
         set({ groceryItems: [] });
         await Promise.all(all.map((it) => send("remove", { itemId: it.id })));
+      },
+      deleteList: async () => {
+        const prevState = {
+          listId: get().listId,
+          editKey: get().editKey,
+          groceryItems: get().groceryItems,
+        };
+
+        // Optimistically clear local state
+        set({ listId: "", editKey: "", groceryItems: [] });
+
+        // If it was only a local list, nothing remote to delete
+        if (!prevState.listId || !prevState.editKey) return true;
+
+        const { error } = await supabase.functions.invoke("grocery-api", {
+          body: {
+            action: "delete",
+            listId: prevState.listId,
+            editKey: prevState.editKey,
+          },
+        });
+
+        if (error) {
+          console.error("delete failed:", error);
+          set(prevState);
+          return false;
+        }
+
+        return true;
       },
     }),
     { name: "grocery-storage" },

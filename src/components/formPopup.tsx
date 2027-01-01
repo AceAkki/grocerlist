@@ -10,6 +10,8 @@ export function CreateList() {
   const navigate = useNavigate();
   const groceryItems = useGroceryStore((state) => state.groceryItems); // stays up to date
   const setAuth = useGroceryStore((state) => state.setAuth); // stays up to date
+  const deleteList = useGroceryStore((s) => s.deleteList);
+  const listId = useGroceryStore((s) => s.listId);
 
   async function openCreateModal() {
     const result = await Swal.fire({
@@ -66,12 +68,39 @@ export function CreateList() {
     }
   }
 
+    async function confirmDeleteList() {
+      const result = await Swal.fire({
+        title: "Delete List?",
+        text: "This can't be undone.",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonText: "Delete List",
+        cancelButtonText: "Cancel",
+        confirmButtonColor: "#b83229",
+      });
+  
+      if (result.isConfirmed) {
+        deleteList();
+      }
+    }
+
+
   return (
     <div>
       {link ? (
-        <p>
-          Your list link: <a href={link}>{link}</a>
+        <>
+        <p className="modal-desc">
+          Your list link: <br />
+          <a href={link}>{link}</a>
         </p>
+        <button>
+          Copy Link
+        </button>
+        <button onClick={confirmDeleteList}>
+          Delete Link
+        </button>
+        
+        </>
       ) : (
         <button type="button" className="active-btn" onClick={openCreateModal}>
           Make Shareable Link
